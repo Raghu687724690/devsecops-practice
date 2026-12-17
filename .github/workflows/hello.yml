@@ -1,0 +1,25 @@
+name: Hello Workflow
+
+on:
+  push:                 # run when code is pushed
+  workflow_dispatch:    # also allows a manual "Run" button
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest      # GitHub lends you a free Linux machine
+    steps:
+      - name: Print a message
+        run: echo "Hello! My first pipeline works."
+
+      - name: Show where I am
+        run: |
+          echo "Machine OS:"
+          uname -a
+          echo "Files in my repo:"
+          ls -la
+
+      - name: Get my code
+        uses: actions/checkout@v4   # a ready-made action that downloads your repo
+
+      - name: List files again
+        run: ls -la
